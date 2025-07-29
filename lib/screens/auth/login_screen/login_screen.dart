@@ -51,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _emailController,
                   validator: (value) {
                     if (!RegExp(
-                      r'^[\w-\.]+@([\w-]+\.)+[\w]{2,4}$',
+                      r"^[\w-.]+@([\w-]+\.)+\w{2,4}$",
                     ).hasMatch(value!)) {
                       return "email_invalid".tr();
                     }

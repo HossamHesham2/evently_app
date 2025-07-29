@@ -2,7 +2,6 @@ import 'package:evently_v2/core/assets/assets_manager.dart';
 import 'package:evently_v2/core/providers/user_provider.dart';
 import 'package:evently_v2/core/routes/routes_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

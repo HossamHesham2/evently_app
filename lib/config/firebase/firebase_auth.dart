@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:evently_v2/core/cashing/cashing.dart';
 import 'package:evently_v2/core/models/user_data.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -113,5 +112,6 @@ class FirebaseAuthentication {
     }  catch (e) {
       print(e.toString());
     }
+    return null;
   }
 }

@@ -1,13 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_v2/config/firebase/fire_store.dart';
-import 'package:evently_v2/config/firebase/firebase_auth.dart';
 import 'package:evently_v2/core/extension/build_context_extension.dart';
 import 'package:evently_v2/core/models/event_model.dart';
 import 'package:evently_v2/core/providers/providers_manager.dart';
 import 'package:evently_v2/core/providers/user_provider.dart';
-import 'package:evently_v2/screens/home/event_item.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,10 +12,9 @@ import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/assets/assets_manager.dart';
-import '../../core/cashing/cashing.dart';
-import '../../core/colors/colors_manager.dart';
-import '../../core/models/category_model.dart';
+import 'package:evently_v2/core/assets/assets_manager.dart';
+import 'package:evently_v2/core/colors/colors_manager.dart';
+import 'package:evently_v2/core/models/category_model.dart';
 import 'category_item.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -75,17 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
             iconPath: MaterialCommunityIcons.book,
           ),
         ];
-        List<String> images = [
-          PngAssets.sport2,
-          PngAssets.birthDay2,
-          PngAssets.meeting2,
-          PngAssets.gaming2,
-          PngAssets.eating2,
-          PngAssets.holiday2,
-          PngAssets.exhibition2,
-          PngAssets.workShop2,
-          PngAssets.bookClub2,
-        ];
+
         List<String> categoryNames = [
           "all".tr(),
           "sports",

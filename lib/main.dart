@@ -5,6 +5,7 @@ import 'package:evently_v2/config/themes/light_theme.dart';
 import 'package:evently_v2/config/themes/themes_manager.dart';
 import 'package:evently_v2/core/cashing/cashing.dart';
 import 'package:evently_v2/core/providers/providers_manager.dart';
+import 'package:evently_v2/core/providers/user_provider.dart';
 import 'package:evently_v2/core/routes/routes_manager.dart';
 import 'package:evently_v2/config/firebase/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -23,8 +24,11 @@ void main() async {
       supportedLocales: [Locale('en'), Locale('ar')],
       path: 'assets/translations',
       fallbackLocale: Locale('en'),
-      child: ChangeNotifierProvider(
-        create: (context) => ProvidersManager(),
+      child: MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (context) => UserProvider()),
+          ChangeNotifierProvider(create: (context) => ProvidersManager()),
+        ],
         child: MyApp(),
       ),
     ),
@@ -41,6 +45,7 @@ class MyApp extends StatelessWidget {
     final ProvidersManager providerManager = Provider.of<ProvidersManager>(
       context,
     );
+
     return ScreenUtilInit(
       designSize: Size(393, 793),
       builder: (context, child) => MaterialApp(

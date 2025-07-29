@@ -156,59 +156,63 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   SizedBox(height: 16.h),
                   isLoading
-                      ? const Center(child: CircularProgressIndicator())
+                      ?  Center(
+                          child: CircularProgressIndicator(
+                            color: ColorsManager.blue56,
+                          ),
+                        )
                       : CustomeElevatedButton(
-                    label: "create_account_btn".tr(),
-                    onPressed: () async {
-                      setState(() {
-                        _autoValidateMode = AutovalidateMode.always;
-                        isLoading = true;
-                      });
-                      bool success = false;
+                          label: "create_account_btn".tr(),
+                          onPressed: () async {
+                            setState(() {
+                              _autoValidateMode = AutovalidateMode.always;
+                              isLoading = true;
+                            });
+                            bool success = false;
 
-                      if (_formKey.currentState!.validate()) {
-                        UserModel user = UserModel(
-                          id: "",
-                          name: _nameController.text,
-                          email: _emailController.text,
-                          phone: _phoneController.text,
-                        );
+                            if (_formKey.currentState!.validate()) {
+                              UserModel user = UserModel(
+                                id: "",
+                                name: _nameController.text,
+                                email: _emailController.text,
+                                phone: _phoneController.text,
+                              );
 
-                        success = await FirebaseAuthentication.signUp(
-                          user: user,
-                          password: _passwordController.text,
-                          onError: (value) {
-                            setState(() => isLoading = false);
-                            showDialog(
-                              context: context,
-                              builder: (context) => AlertDialog(
-                                title: Text("error".tr()),
-                                content: Text(value),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () =>
-                                        Navigator.pop(context),
-                                    child: Text("ok".tr()),
-                                  ),
-                                ],
-                              ),
-                            );
+                              success = await FirebaseAuthentication.signUp(
+                                user: user,
+                                password: _passwordController.text,
+                                onError: (value) {
+                                  setState(() => isLoading = false);
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: Text("error".tr()),
+                                      content: Text(value),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context),
+                                          child: Text("ok".tr()),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              );
+                            }
+
+                            if (success) {
+                              Navigator.pushReplacementNamed(
+                                context,
+                                RoutesManager.loginScreen,
+                              );
+                            }
+
+                            setState(() {
+                              isLoading = false;
+                            });
                           },
-                        );
-                      }
-
-                      if (success) {
-                        Navigator.pushReplacementNamed(
-                          context,
-                          RoutesManager.loginScreen,
-                        );
-                      }
-
-                      setState(() {
-                        isLoading = false;
-                      });
-                    },
-                  ),
+                        ),
                   SizedBox(height: 16.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_v2/core/models/event_model.dart';
+import 'package:evently_v2/core/models/user_data.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class FireStore {
   static CollectionReference<EventModel> getEventsCollection() {
@@ -22,6 +24,8 @@ class FireStore {
     await doc.set(events);
   }
 
+
+
   static Future<void> updateEvent(String eventId, bool isFave) async {
     return getEventsCollection().doc(eventId).update({"isFave": isFave});
   }
@@ -33,19 +37,21 @@ class FireStore {
     if (isFave == true) {
       return getEventsCollection()
           .where('isFave', isEqualTo: isFave)
+          .where('userId', isEqualTo: FirebaseAuth.instance.currentUser!.uid)
           .snapshots();
     }
     if (categoryName == "all".tr()) {
       return getEventsCollection()
           .orderBy('date', descending: true)
+          .where('userId', isEqualTo: FirebaseAuth.instance.currentUser!.uid)
           .snapshots();
     } else {
       return getEventsCollection()
           .where('categoryName', isEqualTo: categoryName)
+          .where('userId', isEqualTo: FirebaseAuth.instance.currentUser!.uid)
           .orderBy('date', descending: true)
           .snapshots();
     }
   }
 
-  // firestore
 }

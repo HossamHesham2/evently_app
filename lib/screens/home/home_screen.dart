@@ -5,6 +5,7 @@ import 'package:evently_v2/config/firebase/firebase_auth.dart';
 import 'package:evently_v2/core/extension/build_context_extension.dart';
 import 'package:evently_v2/core/models/event_model.dart';
 import 'package:evently_v2/core/providers/providers_manager.dart';
+import 'package:evently_v2/core/providers/user_provider.dart';
 import 'package:evently_v2/screens/home/event_item.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -30,24 +31,17 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndexTab = 0;
   String username = '';
-@override
+
+  @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    FirebaseAuthentication.getCurrentUser().then((user){
-      if(user != null){
-        setState(() {
-          username = user.name;
-        });
-      }
-    });
+    Provider.of<UserProvider>(context, listen: false).initUser();
   }
+
   @override
   Widget build(BuildContext context) {
-    User? user = FirebaseAuth.instance.currentUser;
-    String userName = user?.displayName ?? "User";
-    final user2 = FirebaseAuth.instance.currentUser;
-    print("User Display Name: ${user2?.displayName}");
+    UserProvider userProvider = Provider.of<UserProvider>(context);
     return Consumer<ProvidersManager>(
       builder: (context, providerManger, child) {
         bool isDark = providerManger.isDark;
@@ -140,7 +134,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                               Text(
-                                userName.isEmpty ? "..." : userName,
+                                userProvider.userModel != null
+                                    ? userProvider.userModel!.name
+                                    : '...',
                                 style: GoogleFonts.inter(
                                   color: ColorsManager.white,
                                   fontWeight: FontWeight.bold,

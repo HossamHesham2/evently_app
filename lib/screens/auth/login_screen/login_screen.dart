@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_v2/config/firebase/firebase_auth.dart';
 import 'package:evently_v2/core/assets/assets_manager.dart';
+import 'package:evently_v2/core/colors/colors_manager.dart';
 import 'package:evently_v2/core/extension/build_context_extension.dart';
 import 'package:evently_v2/core/models/user_data.dart';
 import 'package:evently_v2/core/routes/routes_manager.dart';
@@ -25,6 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   AutovalidateMode _autoValidateMode = AutovalidateMode.disabled;
   bool obscureText = true;
+  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -91,99 +93,113 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 SizedBox(height: 16.h),
-                CustomeElevatedButton(
-                  label: "login_btn".tr(),
-                  onPressed: () async {
-                    bool success = false;
-                    setState(() {
-                      _autoValidateMode = AutovalidateMode.always;
-                    });
-                    if (_formKey.currentState!.validate()) {
-                      UserModel user = UserModel(
-                        id: "",
-                        name: "",
-                        email: _emailController.text.trim(),
-                        phone: "",
-                      );
+                isLoading
+                    ? CircularProgressIndicator(color: ColorsManager.blue56)
+                    : CustomeElevatedButton(
+                        label: "login_btn".tr(),
+                        onPressed: () async {
+                          setState(() {
+                            _autoValidateMode = AutovalidateMode.always;
+                            isLoading = true;
+                          });
 
-                      success = await FirebaseAuthentication.signIn(
-                        user: user,
-                        password: _passwordController.text.trim(),
-                        onError: (message) async {
-                          if (message == "email_not_verified".tr()) {
-                            // Dialog التفعيل
-                            showDialog(
-                              context: context,
-                              builder: (_) => AlertDialog(
-                                title: Text("email_not_verified".tr()),
-                                content: Text("please_verify_email".tr()),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () async {
-                                      try {
-                                        final currentUser =
-                                            FirebaseAuth.instance.currentUser;
-                                        await currentUser
-                                            ?.sendEmailVerification();
-                                        Navigator.pop(context);
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                                "verification_email_sent".tr()),
-                                          ),
-                                        );
-                                      } catch (e) {
-                                        Navigator.pop(context);
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(e.toString()),
-                                          ),
-                                        );
-                                      }
-                                    },
-                                    child: Text("resend".tr()),
-                                  ),
-                                  TextButton(
-                                    onPressed: () =>
-                                        Navigator.pop(context),
-                                    child: Text("cancel".tr()),
-                                  ),
-                                ],
-                              ),
+                          bool success = false;
+
+                          if (_formKey.currentState!.validate()) {
+                            UserModel user = UserModel(
+                              id: "",
+                              name: "",
+                              email: _emailController.text.trim(),
+                              phone: "",
                             );
-                          } else {
-                            showDialog(
-                              context: context,
-                              builder: (context) => AlertDialog(
-                                title: Text("error".tr()),
-                                content: Text(message),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Navigator.pop(context),
-                                    child: Text("ok".tr()),
-                                  ),
-                                ],
-                              ),
+
+                            success = await FirebaseAuthentication.signIn(
+                              user: user,
+                              password: _passwordController.text.trim(),
+                              onError: (message) async {
+                                if (message == "email_not_verified".tr()) {
+                                  showDialog(
+                                    context: context,
+                                    builder: (_) => AlertDialog(
+                                      title: Text("email_not_verified".tr()),
+                                      content: Text("please_verify_email".tr()),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () async {
+                                            try {
+                                              final currentUser = FirebaseAuth
+                                                  .instance
+                                                  .currentUser;
+                                              await currentUser
+                                                  ?.sendEmailVerification();
+                                              Navigator.pop(context);
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    "verification_email_sent"
+                                                        .tr(),
+                                                  ),
+                                                ),
+                                              );
+                                            } catch (e) {
+                                              Navigator.pop(context);
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
+                                                SnackBar(
+                                                  content: Text(e.toString()),
+                                                ),
+                                              );
+                                            }
+                                          },
+                                          child: Text("resend".tr()),
+                                        ),
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context),
+                                          child: Text("cancel".tr()),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                } else {
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: Text("error".tr()),
+                                      content: Text(message),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context),
+                                          child: Text("ok".tr()),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }
+                              },
                             );
                           }
-                        },
-                      );
-                    }
 
-                    if (success) {
-                      Navigator.pushReplacementNamed(
-                        context,
-                        RoutesManager.homeLayout,
-                      );
-                      _emailController.clear();
-                      _passwordController.clear();
-                    } else {
-                      _passwordController.clear();
-                    }
-                  },
-                ),
+                          setState(() {
+                            isLoading = false;
+                          });
+
+                          if (success) {
+                            Navigator.pushReplacementNamed(
+                              context,
+                              RoutesManager.homeLayout,
+                            );
+                            _emailController.clear();
+                            _passwordController.clear();
+                          } else {
+                            _passwordController.clear();
+                          }
+                        },
+                      ),
                 SizedBox(height: 16.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

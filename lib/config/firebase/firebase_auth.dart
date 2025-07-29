@@ -103,4 +103,15 @@ class FirebaseAuthentication {
     final doc = await getUsersCollection().doc(currentUser.uid).get();
     return doc.data();
   }
+
+  Future<UserModel?> readUser() async {
+    try {
+      DocumentSnapshot<UserModel> docRef = await getUsersCollection()
+          .doc(FirebaseAuth.instance.currentUser!.uid)
+          .get();
+      return docRef.data();
+    }  catch (e) {
+      print(e.toString());
+    }
+  }
 }

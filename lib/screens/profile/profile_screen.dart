@@ -6,6 +6,7 @@ import 'package:evently_v2/core/colors/colors_manager.dart';
 import 'package:evently_v2/core/extension/build_context_extension.dart';
 import 'package:evently_v2/core/models/user_data.dart';
 import 'package:evently_v2/core/providers/providers_manager.dart';
+import 'package:evently_v2/core/providers/user_provider.dart';
 import 'package:evently_v2/core/routes/routes_manager.dart';
 import 'package:evently_v2/screens/profile/build_drop_down_widget.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -26,6 +27,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String selectedLanguage = "en".tr();
   String selectedTheme = "Light";
   UserModel? user;
+
   @override
   void initState() {
     super.initState();
@@ -41,13 +43,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     ProvidersManager providersManager = Provider.of<ProvidersManager>(context);
+    UserProvider userProvider = Provider.of<UserProvider>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Directionality(
           textDirection: ui.TextDirection.ltr,
           child: Container(
-            padding: EdgeInsets.only(top: 50.h, left: 16.w, right: 16.w, bottom: 16.h),
+            padding: EdgeInsets.only(
+              top: 50.h,
+              left: 16.w,
+              right: 16.w,
+              bottom: 16.h,
+            ),
             width: double.infinity,
             height: 180.h,
             decoration: BoxDecoration(
@@ -65,7 +73,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                     children: [
                       Text(
-                        user?.name ?? '...',
+                        userProvider.userModel != null
+                            ? userProvider.userModel!.name
+                            : '...',
                         style: context.labelMedium?.copyWith(
                           color: ColorsManager.white,
                           fontWeight: FontWeight.bold,
@@ -74,7 +84,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       SizedBox(height: 8.h),
                       Text(
-                        user?.email ?? '...',
+                        userProvider.userModel != null
+                            ? userProvider.userModel!.email
+                            : '...',
                         style: context.labelSmall?.copyWith(
                           fontWeight: FontWeight.w500,
                           color: ColorsManager.white,
@@ -135,7 +147,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   });
                 },
               ),
-              SizedBox(height: 150.h),
+              SizedBox(height: 175.h),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: ColorsManager.redF5,
@@ -145,8 +157,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
                 onPressed: () {
-                  // FirebaseInit.signOut();
-                  Navigator.pushReplacementNamed(context, RoutesManager.loginScreen);
+                  FirebaseAuth.instance.signOut();
+                  userProvider.clearData();
+                  Navigator.pushReplacementNamed(
+                    context,
+                    RoutesManager.loginScreen,
+                  );
                 },
                 child: Row(
                   children: [

@@ -255,7 +255,52 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 SizedBox(height: 16.h),
                 InkWell(
-                  onTap: () {},
+                  onTap: () async {
+                    try {
+                      await FirebaseAuthentication.signInWithGoogle();
+
+                      final user = FirebaseAuth.instance.currentUser;
+
+                      if (user != null) {
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: Text("Success"),
+                            content: Text("Login Successfully"),
+                            actions: <Widget>[
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pushReplacementNamed(
+                                    context,
+                                    RoutesManager.homeLayout,
+                                  );
+                                },
+                                child: Text("ok"),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                    } catch (e) {
+                      print(e.toString());
+                      showDialog(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text("Error"),
+                          content: Text(e.toString()),
+                          actions: <Widget>[
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text("ok"),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                  },
+
                   child: Container(
                     padding: const EdgeInsets.all(16.0),
                     width: double.infinity,

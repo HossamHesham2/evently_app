@@ -12,6 +12,7 @@ import 'package:evently_v2/screens/profile/build_drop_down_widget.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'dart:ui' as ui;
 
 import 'package:provider/provider.dart';
@@ -156,14 +157,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     side: BorderSide(color: ColorsManager.redF5),
                   ),
                 ),
-                onPressed: () {
-                  FirebaseAuth.instance.signOut();
-                  userProvider.clearData();
-                  Navigator.pushReplacementNamed(
-                    context,
-                    RoutesManager.loginScreen,
-                  );
+                onPressed: () async {
+                  try {
+                    // تسجيل الخروج من Firebase
+                    await FirebaseAuth.instance.signOut();
+
+                    // تسجيل الخروج من Google إذا كان مستخدم Google
+                    final googleSignIn = GoogleSignIn();
+                    if (await googleSignIn.isSignedIn()) {
+                      await googleSignIn.signOut();
+                    }
+
+                    // مسح بيانات المستخدم من UserProvider
+                    userProvider.clearData();
+
+                    // الانتقال إلى شاشة تسجيل الدخول
+                    Navigator.pushReplacementNamed(
+                      context,
+                      RoutesManager.loginScreen,
+                    );
+                  } catch (e) {
+                    // في حالة وجود خطأ
+                    print("Logout Error: $e");
+                  }
                 },
+
                 child: Row(
                   children: [
                     Icon(Icons.logout, size: 25.sp),

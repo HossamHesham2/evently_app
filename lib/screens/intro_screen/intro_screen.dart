@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'dart:ui' as ui;
 
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // ignore: must_be_immutable
 class IntroScreen extends StatefulWidget {
@@ -200,7 +201,9 @@ class _IntroScreenState extends State<IntroScreen> {
             ),
             CustomeElevatedButton(
               label: "intro_btn".tr(),
-              onPressed: () {
+              onPressed: () async{
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.setBool('introScreen_seen', true);
                 Navigator.pushReplacementNamed(
                   context,
                   RoutesManager.onBoardingScreen,

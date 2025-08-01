@@ -4,6 +4,9 @@ plugins {
     id("com.google.gms.google-services") // ✅ مهم جدًا
     id("kotlin-android")
     id("dev.flutter.flutter-gradle-plugin") // لازم يكون آخر واحد
+
+    id("org.jetbrains.kotlin.android")
+
 }
 
 android {
@@ -37,4 +40,11 @@ android {
 
 flutter {
     source = "../.."
+}
+dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:34.0.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
 }

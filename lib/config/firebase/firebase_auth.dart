@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_v2/core/models/user_data.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseAuthentication {
   static CollectionReference<UserModel> getUsersCollection() {
@@ -26,7 +27,6 @@ class FirebaseAuthentication {
       UserCredential userCredential = await FirebaseAuth.instance
           .signInWithEmailAndPassword(email: user.email, password: password);
       user.id = userCredential.user!.uid;
-      // التحقق من تفعيل الإيميل
 
       if (!userCredential.user!.emailVerified) {
         onError('email_not_verified'.tr());
@@ -109,9 +109,50 @@ class FirebaseAuthentication {
           .doc(FirebaseAuth.instance.currentUser!.uid)
           .get();
       return docRef.data();
-    }  catch (e) {
+    } catch (e) {
       print(e.toString());
     }
     return null;
+  }
+
+  static Future<void> signInWithGoogle() async {
+    try {
+
+      final GoogleSignInAccount? googleSignInAccount = await GoogleSignIn()
+          .signIn();
+
+      if (googleSignInAccount == null) return;
+
+
+      final GoogleSignInAuthentication googleSignInAuthentication =
+          await googleSignInAccount.authentication;
+
+
+      final credentialUser = GoogleAuthProvider.credential(
+        idToken: googleSignInAuthentication.idToken,
+        accessToken: googleSignInAuthentication.accessToken,
+      );
+
+
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credentialUser,
+      );
+      final firebaseUser = userCredential.user;
+
+      final doc = await getUsersCollection().doc(firebaseUser!.uid).get();
+
+      if (!doc.exists) {
+        final newUser = UserModel(
+          id: firebaseUser.uid,
+          name: firebaseUser.displayName ?? '',
+          email: firebaseUser.email ?? '',
+          phone: firebaseUser.phoneNumber ?? '',
+        );
+
+        await createUserAccount(newUser);
+      }
+    } catch (e) {
+      print("Exception: $e");
+    }
   }
 }

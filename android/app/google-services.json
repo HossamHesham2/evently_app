@@ -12,7 +12,12 @@
           "package_name": "com.example.evently_v2"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1013253882056-70p7m68crbgo5disv99q1q3bc965jpv9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyASV7wIhXyk-UfHdTsjsa7ZZL6AoQMHzJk"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1013253882056-70p7m68crbgo5disv99q1q3bc965jpv9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1013253882056-3le89si8e3mc52j1456dhacej50ic68u.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.eventlyV2"
+              }
+            }
+          ]
         }
       }
     }

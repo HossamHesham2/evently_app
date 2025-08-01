@@ -6,6 +6,7 @@ import 'package:evently_v2/core/models/on_boarding_model.dart';
 import 'package:evently_v2/core/routes/routes_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({super.key});
@@ -34,6 +35,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     ),
   ];
   int currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -124,7 +126,10 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             ),
                           )
                         : IconButton(
-                            onPressed: () {
+                            onPressed: () async {
+                              final prefs =
+                                  await SharedPreferences.getInstance();
+                              await prefs.setBool('onboarding_seen', true);
                               Navigator.pushReplacementNamed(
                                 context,
                                 RoutesManager.loginScreen,

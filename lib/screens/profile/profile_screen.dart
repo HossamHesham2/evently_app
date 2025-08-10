@@ -159,19 +159,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 onPressed: () async {
                   try {
-                    // تسجيل الخروج من Firebase
                     await FirebaseAuth.instance.signOut();
 
-                    // تسجيل الخروج من Google إذا كان مستخدم Google
                     final googleSignIn = GoogleSignIn();
                     if (await googleSignIn.isSignedIn()) {
                       await googleSignIn.signOut();
                     }
 
-                    // مسح بيانات المستخدم من UserProvider
                     userProvider.clearData();
 
-                    // الانتقال إلى شاشة تسجيل الدخول
                     Navigator.pushReplacementNamed(
                       context,
                       RoutesManager.loginScreen,

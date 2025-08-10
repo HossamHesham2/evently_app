@@ -26,6 +26,7 @@ abstract class PngAssets {
   static String imageBoard1 = "${base}image_board1.png";
   static String imageBoard2 = "${base}image_board2.png";
   static String imageBoard3 = "${base}image_board3.png";
+  static String map = "${base}map.png";
 }
 
 abstract class SvgAssets {

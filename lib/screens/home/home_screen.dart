@@ -5,6 +5,7 @@ import 'package:evently_v2/core/extension/build_context_extension.dart';
 import 'package:evently_v2/core/models/event_model.dart';
 import 'package:evently_v2/core/providers/providers_manager.dart';
 import 'package:evently_v2/core/providers/user_provider.dart';
+import 'package:evently_v2/core/routes/routes_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -326,94 +327,101 @@ class _HomeScreenState extends State<HomeScreen> {
                                   .data()
                                   .imagePath,
                             );
-                            return Container(
-                              padding: EdgeInsets.all(8),
-                              width: double.infinity.w,
-                              height: 200.h,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.r),
-                                border: Border.all(
-                                  color: ColorsManager.blue56,
-                                  width: 2.w,
+                            return InkWell(
+                              onTap: () {
+                                Navigator.pushNamed(context, RoutesManager.eventDetailsScreen,
+
+                                arguments: events);
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(8),
+                                width: double.infinity.w,
+                                height: 200.h,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  border: Border.all(
+                                    color: ColorsManager.blue56,
+                                    width: 2.w,
+                                  ),
+                                  image: DecorationImage(
+                                    image: AssetImage(events.imagePath),
+                                    fit: BoxFit.fill,
+                                  ),
                                 ),
-                                image: DecorationImage(
-                                  image: AssetImage(events.imagePath),
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Container(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 10.w,
-                                      vertical: 8.h,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w,
+                                        vertical: 8.h,
+                                      ),
+
+                                      decoration: BoxDecoration(
+                                        color: ColorsManager.white,
+                                        borderRadius: BorderRadius.circular(8.r),
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Text(
+                                            date.toString().substring(8, 10),
+                                            style: context.labelMedium?.copyWith(
+                                              color: ColorsManager.blue56,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 20.sp,
+                                            ),
+                                          ),
+                                          Text(
+                                            month,
+                                            style: context.labelSmall?.copyWith(
+                                              color: ColorsManager.blue56,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 14.sp,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
 
-                                    decoration: BoxDecoration(
-                                      color: ColorsManager.white,
-                                      borderRadius: BorderRadius.circular(8.r),
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                          date.toString().substring(8, 10),
-                                          style: context.labelMedium?.copyWith(
-                                            color: ColorsManager.blue56,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 20.sp,
-                                          ),
-                                        ),
-                                        Text(
-                                          month,
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        color: ColorsManager.white,
+                                        borderRadius: BorderRadius.circular(8.r),
+                                      ),
+                                      child: ListTile(
+                                        title: Text(
+                                          snapshot.data!.docs[index].data().title,
                                           style: context.labelSmall?.copyWith(
-                                            color: ColorsManager.blue56,
+                                            color: ColorsManager.black1c,
                                             fontWeight: FontWeight.bold,
                                             fontSize: 14.sp,
                                           ),
                                         ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: ColorsManager.white,
-                                      borderRadius: BorderRadius.circular(8.r),
-                                    ),
-                                    child: ListTile(
-                                      title: Text(
-                                        snapshot.data!.docs[index].data().title,
-                                        style: context.labelSmall?.copyWith(
-                                          color: ColorsManager.black1c,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 14.sp,
-                                        ),
-                                      ),
-                                      trailing: IconButton(
-                                        onPressed: () {
-                                          FireStore.updateEvent(
-                                            snapshot.data!.docs[index]
-                                                .data()
-                                                .id,
-                                            !snapshot.data!.docs[index]
-                                                .data()
-                                                .isFave,
-                                          );
-                                        },
-                                        icon: Icon(
-                                          snapshot.data!.docs[index]
+                                        trailing: IconButton(
+                                          onPressed: () {
+                                            FireStore.updateEvent(
+                                              snapshot.data!.docs[index]
                                                   .data()
-                                                  .isFave
-                                              ? Icons.favorite
-                                              : Icons.favorite_outline,
+                                                  .id,
+                                              !snapshot.data!.docs[index]
+                                                  .data()
+                                                  .isFave,
+                                            );
+                                          },
+                                          icon: Icon(
+                                            snapshot.data!.docs[index]
+                                                    .data()
+                                                    .isFave
+                                                ? Icons.favorite
+                                                : Icons.favorite_outline,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             );
                           },

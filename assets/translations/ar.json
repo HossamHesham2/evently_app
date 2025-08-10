@@ -61,6 +61,7 @@
   "title": "العنوان",
   "description": "الوصف",
   "event_date": "موعد الحدث",
+  "event_details": "تفاصيل الحدث",
   "event_time": "وقت الحدث",
   "choose_date": "أختر موعد",
   "choose_time": "أختر وقت",

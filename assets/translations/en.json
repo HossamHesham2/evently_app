@@ -62,6 +62,7 @@
   "description": "Description",
   "event_date": "Event Date",
   "event_time": "Event Time",
+  "event_details": "Event Details",
   "choose_date": "Choose Date",
   "choose_time": "Choose Time",
   "success": "Event Added Successfully",

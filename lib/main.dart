@@ -58,6 +58,8 @@ class MyApp extends StatelessWidget {
         theme: lightTheme.themeData,
         darkTheme: darkTheme.themeData,
         themeMode: providerManager.themeMode,
+        themeAnimationDuration: Duration(milliseconds: 500),
+        themeAnimationCurve: Curves.linear,
       ),
     );
   }

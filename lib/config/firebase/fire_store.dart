@@ -23,10 +23,19 @@ class FireStore {
     await doc.set(events);
   }
 
-
-
   static Future<void> updateEvent(String eventId, bool isFave) async {
     return getEventsCollection().doc(eventId).update({"isFave": isFave});
+  }
+
+  static Stream<QuerySnapshot<EventModel>> getEventById({required String id}) {
+    if (id.isNotEmpty) {
+      return getEventsCollection()
+          .where('userId', isEqualTo: FirebaseAuth.instance.currentUser!.uid)
+          .where('id', isEqualTo: id)
+          .snapshots();
+    } else {
+      return const Stream.empty();
+    }
   }
 
   static Stream<QuerySnapshot<EventModel>> getAllEvents({
@@ -52,5 +61,4 @@ class FireStore {
           .snapshots();
     }
   }
-
 }

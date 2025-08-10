@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_v2/config/firebase/fire_store.dart';
-import 'package:evently_v2/config/firebase/firebase_auth.dart';
+
 import 'package:evently_v2/core/assets/assets_manager.dart';
 import 'package:evently_v2/core/cashing/cashing.dart';
 import 'package:evently_v2/core/colors/colors_manager.dart';
@@ -9,11 +9,6 @@ import 'package:evently_v2/core/models/category_model.dart';
 import 'package:evently_v2/core/models/event_model.dart';
 import 'package:evently_v2/core/providers/providers_manager.dart';
 import 'package:evently_v2/core/routes/routes_manager.dart';
-import 'package:evently_v2/core/widgets/custome_elevated_button.dart';
-import 'package:evently_v2/core/widgets/custome_text_button.dart';
-import 'package:evently_v2/core/widgets/custome_text_form_field.dart';
-import 'package:evently_v2/screens/home/category_item.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';

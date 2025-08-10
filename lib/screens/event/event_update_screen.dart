@@ -88,7 +88,6 @@ class _EventUpdateScreenState extends State<EventUpdateScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ProvidersManager providerManger = Provider.of<ProvidersManager>(context);
     final args = ModalRoute.of(context)!.settings.arguments as EventModel;
 
     return Scaffold(

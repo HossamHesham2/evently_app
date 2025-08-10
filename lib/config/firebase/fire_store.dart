@@ -23,6 +23,12 @@ class FireStore {
     await doc.set(events);
   }
 
+  static Future<void> UpdateEvent(EventModel events, String id) async {
+    final doc = await getEventsCollection();
+
+    await doc.doc(id).update(events.toJson());
+  }
+
   static Future<void> updateEvent(String eventId, bool isFave) async {
     return getEventsCollection().doc(eventId).update({"isFave": isFave});
   }

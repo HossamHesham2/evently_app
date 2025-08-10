@@ -101,7 +101,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     String formattedTime =
         '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')} $period';
 
-    print("time : $formattedTime");
+    print("id : ${args.id}");
     return Scaffold(
       appBar: AppBar(
         title: Text("event_details".tr()),
@@ -114,7 +114,11 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
         ),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () =>Navigator.pushNamed(
+              context,
+              RoutesManager.eventUpdatesScreen,
+              arguments: args,
+            ),
             icon: Icon(MaterialCommunityIcons.note_edit_outline),
             color: ColorsManager.blue56,
           ),

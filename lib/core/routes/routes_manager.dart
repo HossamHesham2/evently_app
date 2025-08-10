@@ -2,6 +2,7 @@ import 'package:evently_v2/screens/auth/login_screen/login_screen.dart';
 import 'package:evently_v2/screens/auth/register_screen/register_screen.dart';
 import 'package:evently_v2/screens/event/event_details_screen.dart';
 import 'package:evently_v2/screens/event/event_screen.dart';
+import 'package:evently_v2/screens/event/event_update_screen.dart';
 import 'package:evently_v2/screens/home/home_screen.dart';
 import 'package:evently_v2/screens/home_layout/home_layout.dart';
 import 'package:evently_v2/screens/intro_screen/intro_screen.dart';
@@ -23,6 +24,7 @@ class RoutesManager {
   static const String mapScreen = "/mapScreen";
   static const String addEventScreen = "/addEventScreen";
   static const String eventDetailsScreen = "/eventDetailsScreen";
+  static const String eventUpdatesScreen = "/eventUpdatesScreen";
   static const String loveScreen = "/loveScreen";
   static const String profileScreen = "/profileScreen";
 
@@ -53,6 +55,11 @@ class RoutesManager {
       case eventDetailsScreen:
         return CupertinoPageRoute(
           builder: (context) => EventDetailsScreen(),
+          settings: settings,
+        );
+      case eventUpdatesScreen:
+        return CupertinoPageRoute(
+          builder: (context) => EventUpdateScreen(),
           settings: settings,
         );
     }

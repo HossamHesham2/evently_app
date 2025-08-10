@@ -26,6 +26,8 @@
   "already_have_account": "Already Have Account ?",
   "create_account": "Create Account",
   "create_event": "Create Event",
+  "update_event": "Update Event",
+  "event_updated_success": "Event updated successfully",
   "login": "Login",
   "register": "Register",
   "logout": "Logout",

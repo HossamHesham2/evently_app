@@ -8,6 +8,7 @@ import 'package:evently_v2/core/extension/build_context_extension.dart';
 import 'package:evently_v2/core/models/category_model.dart';
 import 'package:evently_v2/core/models/event_model.dart';
 import 'package:evently_v2/core/providers/providers_manager.dart';
+import 'package:evently_v2/core/routes/routes_manager.dart';
 import 'package:evently_v2/core/widgets/custome_elevated_button.dart';
 import 'package:evently_v2/core/widgets/custome_text_button.dart';
 import 'package:evently_v2/core/widgets/custome_text_form_field.dart';
@@ -93,7 +94,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     var date = DateTime.fromMillisecondsSinceEpoch(args.date);
     String fullDate = DateFormat('dd MMMM y').format(date);
     int hours = args.time ~/ 100; // يقسم على 100 علشان يجيب الساعات
-    int minutes =  args.time % 100; // الباقي هو الدقايق
+    int minutes = args.time % 100; // الباقي هو الدقايق
     String period = hours >= 12 ? 'PM' : 'AM';
     hours = hours % 12;
     if (hours == 0) hours = 12;
@@ -118,7 +119,34 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
             color: ColorsManager.blue56,
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) {
+                  return AlertDialog(
+                    title: Text("delete_event".tr()),
+                    content: Text("delete_event_confirmation".tr()),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text("no".tr()),
+                      ),
+                      TextButton(
+                        onPressed: () async {
+                          await FireStore.deleteEventById(id: args.id);
+                          Navigator.pushNamedAndRemoveUntil(
+                            context,
+                            RoutesManager.homeLayout,
+                            (route) => false,
+                          );
+                        },
+                        child: Text("yes".tr()),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
             icon: Icon(FontAwesome.trash_o),
             color: ColorsManager.red,
           ),

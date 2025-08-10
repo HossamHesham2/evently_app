@@ -38,6 +38,12 @@ class FireStore {
     }
   }
 
+  static Future<void> deleteEventById({required String id}) async {
+    if (id.isNotEmpty) {
+      await getEventsCollection().doc(id).delete();
+    }
+  }
+
   static Stream<QuerySnapshot<EventModel>> getAllEvents({
     String? categoryName,
     bool? isFave,

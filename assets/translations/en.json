@@ -78,5 +78,9 @@
   "resend": "Resend",
   "cancel": "Cancel",
   "error": "Error",
-  "ok": "OK"
+  "ok": "OK",
+  "delete_event": "Delete event",
+  "delete_event_confirmation": "Are you sure to delete this event?",
+  "yes": "Yes",
+  "no": "No"
 }
